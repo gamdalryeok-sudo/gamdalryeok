@@ -273,7 +273,7 @@ document.addEventListener("submit",async ev=>{if(ev.target.id!=="rep")return;ev.
     const j=await r.json().catch(()=>({}));
     if(!r.ok||String(j.success)!=="true")throw new Error(j.message||r.status);
     ev.target.reset();$("repOut").innerHTML=`<p class="ok">제보가 전송됐어요. 고마워요! 확인되면 일정에 반영할게요.</p>`}
-  catch(e){$("repOut").innerHTML=`<p class="lede">자동 전송이 안 됐어요. 아래 버튼으로 메일을 보내거나 내용을 복사해 주세요.</p><div class="out">${esc(txt)}</div>${REPORT_TO.includes("@")?`<a class="toggle" href="${esc(mail)}">메일 앱으로 보내기</a> `:""}<button class="toggle" id="repCopy" type="button">내용 복사</button>`;
+  catch(e){const why=String(e&&e.message||"");$("repOut").innerHTML=`<p class="lede">자동 전송이 안 됐어요.${/activat/i.test(why)?" (메일 수신 인증 대기 중)":""} 아래 버튼으로 메일을 보내거나 내용을 복사해 주세요.</p>${why?`<p class="lede" style="font-size:12px">사유: ${esc(why)}</p>`:""}<div class="out">${esc(txt)}</div>${REPORT_TO.includes("@")?`<a class="toggle" href="${esc(mail)}">메일 앱으로 보내기</a> `:""}<button class="toggle" id="repCopy" type="button">내용 복사</button>`;
     const rc=$("repCopy");rc.onclick=async()=>{try{await navigator.clipboard.writeText(txt);rc.textContent="복사됨"}catch(e){rc.textContent="직접 선택해서 복사해 주세요"}}}
   finally{btn.disabled=false;btn.textContent="제보 보내기"}});
 $("q").addEventListener("input",ev=>{q=ev.target.value.trim();const h=location.hash.slice(1);if(["steam","about","report"].includes(h))location.hash="#home";else render()});

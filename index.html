@@ -152,7 +152,7 @@ const PF={m:"모바일",pc:"PC",con:"콘솔"};
 const LV={1:"공식 확인",2:"교차 확인",3:"단일 출처"};
 const SOON=["release","test"];
 const REPORT_TO="rpaekffur1@gmail.com"; // 자동 전송이 안 될 때 메일 앱으로 보낼 주소
-const W3F_KEY=""; // Web3Forms access key (web3forms.com에서 발급, 공개돼도 안전)
+const W3F_KEY="47c2dead-9039-4673-842d-93d017251460"; // Web3Forms access key (web3forms.com에서 발급, 공개돼도 안전)
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const P=s=>{if(!s)return null;const[d,t]=s.split("T");const[y,m,dd]=d.split("-").map(Number);if(!t)return new Date(y,m-1,dd,23,59);const[h,mi]=t.split(":").map(Number);return new Date(y,m-1,dd,h,mi)};

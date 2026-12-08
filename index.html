@@ -151,7 +151,8 @@ const K={coupon:"쿠폰",release:"신작 출시",test:"테스트",steam:"스팀 
 const PF={m:"모바일",pc:"PC",con:"콘솔"};
 const LV={1:"공식 확인",2:"교차 확인",3:"단일 출처"};
 const SOON=["release","test"];
-const REPORT_TO="rpaekffur1@gmail.com"; // FormSubmit 활성화 후 받은 별칭 문자열로 바꾸면 메일 주소가 숨겨짐
+const REPORT_TO="rpaekffur1@gmail.com"; // 자동 전송이 안 될 때 메일 앱으로 보낼 주소
+const W3F_KEY=""; // Web3Forms access key (web3forms.com에서 발급, 공개돼도 안전)
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const P=s=>{if(!s)return null;const[d,t]=s.split("T");const[y,m,dd]=d.split("-").map(Number);if(!t)return new Date(y,m-1,dd,23,59);const[h,mi]=t.split(":").map(Number);return new Date(y,m-1,dd,h,mi)};
@@ -268,13 +269,16 @@ document.addEventListener("submit",async ev=>{if(ev.target.id!=="rep")return;ev.
   if($("rh").value)return;
   const g=$("rg"),f={"게임":g.options[g.selectedIndex].text,"종류":K[$("rk").value],"내용":$("rc").value,"마감":$("rd").value||"모름","출처":$("ru").value||"없음"};
   const txt=`[겜달력 제보]\n`+Object.entries(f).map(([k,v])=>`${k}: ${v}`).join("\n");
-  // 일반 폼 전송(브라우저 차단·CORS 영향 없음): FormSubmit으로 보낸 뒤 사이트로 돌아온다
-  const fm=document.createElement("form");fm.method="POST";fm.action="https://formsubmit.co/"+REPORT_TO;fm.style.display="none";
-  const add=(k,v)=>{const x=document.createElement("input");x.type="hidden";x.name=k;x.value=v;fm.appendChild(x)};
-  add("_subject","[겜달력 제보] "+f["게임"]+" · "+f["종류"]);add("_template","table");add("_captcha","false");
-  add("_next",location.origin+location.pathname+"#thanks");
-  Object.entries(f).forEach(([k,v])=>add(k,v));
-  document.body.appendChild(fm);fm.submit()});
+  const out=why=>{const mail=`mailto:${REPORT_TO}?subject=${encodeURIComponent("[겜달력 제보] "+f["게임"])}&body=${encodeURIComponent(txt)}`;
+    $("repOut").innerHTML=`<p class="lede">${why?"자동 전송이 안 됐어요. ":""}아래 버튼으로 메일을 보내거나 내용을 복사해 주세요.</p>${why?`<p class="lede" style="font-size:12px">사유: ${esc(why)}</p>`:""}<div class="out">${esc(txt)}</div><a class="toggle" href="${esc(mail)}">메일 앱으로 보내기</a> <button class="toggle" id="repCopy" type="button">내용 복사</button>`;
+    const rc=$("repCopy");rc.onclick=async()=>{try{await navigator.clipboard.writeText(txt);rc.textContent="복사됨"}catch(e){rc.textContent="직접 선택해서 복사해 주세요"}}};
+  if(!W3F_KEY){out("");return}
+  const btn=$("repBtn");btn.disabled=true;btn.textContent="보내는 중…";
+  try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:W3F_KEY,subject:"[겜달력 제보] "+f["게임"]+" · "+f["종류"],from_name:"겜달력 제보",botcheck:"",...f})});
+    const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw new Error(j.message||("HTTP "+r.status));
+    ev.target.reset();location.hash="thanks"}
+  catch(e){out(String(e&&e.message||"알 수 없는 오류"))}
+  finally{btn.disabled=false;btn.textContent="제보 보내기"}});
 $("q").addEventListener("input",ev=>{q=ev.target.value.trim();const h=location.hash.slice(1);if(["steam","about","report"].includes(h))location.hash="#home";else render()});
 addEventListener("hashchange",()=>{render();scrollTo(0,0)});
 

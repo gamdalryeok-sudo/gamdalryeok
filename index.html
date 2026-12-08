@@ -23,6 +23,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,16px)}
 a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ok{color:var(--ok);font-weight:600}
 </style>
 </head>
 <body>
@@ -42,7 +43,7 @@ nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
     <a class="logo" href="#home">겜달력<small>신작 · 테스트 · 쿠폰 · 스팀 세일</small></a>
     <div class="q"><input id="q" type="search" placeholder="게임, 쿠폰 코드 검색 · 초성도 돼요 (ㅇㅅ)" aria-label="검색" autocomplete="off"></div>
   </div>
-  <nav aria-label="메뉴"><a href="#home">홈</a><a href="#calendar">달력</a><a href="#games">게임</a><a href="#steam">스팀 세일</a></nav>
+  <nav aria-label="메뉴"><a href="#home">홈</a><a href="#calendar">달력</a><a href="#games">게임</a><a href="#steam">스팀 세일</a><a href="#report">제보</a></nav>
 </div></header>
 
 <style>
@@ -139,7 +140,7 @@ footer a{margin-right:12px}
 <footer><div class="wrap">
   <p id="upd"></p>
   <p>겜달력은 비공식 정보 사이트예요. 게임 명칭과 이미지의 권리는 각 게임사에 있어요. 쿠폰은 꼭 게임 안이나 공식 입력 페이지에서만 입력하세요.</p>
-  <p><a href="#about">정보 출처와 검증 방식</a></p>
+  <p><a href="#about">정보 출처와 검증 방식</a><a href="#report">정보 제보</a></p>
   <p>데이터는 매일 3번(08:49 · 14:49 · 21:49) 공식 공지와 여러 출처를 확인해 갱신해요. 일정이 바뀔 수 있으니 중요한 건 출처 링크에서 한 번 더 확인해 주세요.</p>
 </div></footer>
 
@@ -150,6 +151,7 @@ const K={coupon:"쿠폰",release:"신작 출시",test:"테스트",steam:"스팀 
 const PF={m:"모바일",pc:"PC",con:"콘솔"};
 const LV={1:"공식 확인",2:"교차 확인",3:"단일 출처"};
 const SOON=["release","test"];
+const REPORT_TO="rpaekffur1@gmail.com"; // FormSubmit 활성화 후 받은 별칭 문자열로 바꾸면 메일 주소가 숨겨짐
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const P=s=>{if(!s)return null;const[d,t]=s.split("T");const[y,m,dd]=d.split("-").map(Number);if(!t)return new Date(y,m-1,dd,23,59);const[h,mi]=t.split(":").map(Number);return new Date(y,m-1,dd,h,mi)};
@@ -245,7 +247,8 @@ function report(){return `<div class="prose"><h1>정보 제보</h1><p class="led
   <label>쿠폰 코드 또는 내용<input id="rc" required placeholder="예: NEWCODE2026 / 이벤트 마감 12/31"></label>
   <label>마감 일시 (알면)<input id="rd" type="datetime-local"></label>
   <label>출처 링크<input id="ru" type="url" placeholder="https://"></label>
-  <button>제보 내용 만들기</button></form><div id="repOut"></div></div>`}
+  <input type="text" id="rh" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+  <button id="repBtn">제보 보내기</button></form><div id="repOut"></div></div>`}
 
 const views={home,calendar:cal,games,steam,about,report};
 function render(){const h=location.hash.slice(1)||"home",v=h.startsWith("g-")?"games":(views[h]?h:"home");
@@ -260,10 +263,19 @@ document.addEventListener("click",async ev=>{const t=ev.target;
   if(t.closest("#next")){cm.setMonth(cm.getMonth()+1);render();return}
   const d=t.closest(".day");if(d){const[y,m,dd]=d.dataset.d.split("-").map(Number);sel=new Date(y,m,dd);render()}});
 document.addEventListener("change",ev=>{const u=ev.target.dataset&&ev.target.dataset.used;if(u!=null){store.set("used:"+u,ev.target.checked?"1":null);ev.target.closest(".item").classList.toggle("done",ev.target.checked)}});
-document.addEventListener("submit",ev=>{if(ev.target.id!=="rep")return;ev.preventDefault();
-  const g=$("rg"),txt=`[겜달력 제보]\n게임: ${g.options[g.selectedIndex].text}\n종류: ${K[$("rk").value]}\n내용: ${$("rc").value}\n마감: ${$("rd").value||"모름"}\n출처: ${$("ru").value||"없음"}`;
-  $("repOut").innerHTML=`<div class="out">${esc(txt)}</div><p class="lede">아직 제보 접수 서버가 없어서 자동으로 전송되지는 않아요. 위 내용을 복사해 두세요. 제보 접수는 곧 열릴 예정이에요.</p><button class="toggle" id="repCopy">내용 복사</button>`;
-  $("repCopy").onclick=async()=>{try{await navigator.clipboard.writeText(txt);$("repCopy").textContent="복사됨"}catch(e){$("repCopy").textContent="직접 선택해서 복사해 주세요"}}});
+document.addEventListener("submit",async ev=>{if(ev.target.id!=="rep")return;ev.preventDefault();
+  if($("rh").value)return;
+  const g=$("rg"),f={"게임":g.options[g.selectedIndex].text,"종류":K[$("rk").value],"내용":$("rc").value,"마감":$("rd").value||"모름","출처":$("ru").value||"없음"};
+  const txt=`[겜달력 제보]\n`+Object.entries(f).map(([k,v])=>`${k}: ${v}`).join("\n");
+  const btn=$("repBtn");btn.disabled=true;btn.textContent="보내는 중…";
+  const mail=`mailto:${REPORT_TO.includes("@")?REPORT_TO:""}?subject=${encodeURIComponent("[겜달력 제보] "+f["게임"])}&body=${encodeURIComponent(txt)}`;
+  try{const r=await fetch("https://formsubmit.co/ajax/"+REPORT_TO,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"[겜달력 제보] "+f["게임"]+" · "+f["종류"],_template:"table",_captcha:"false",...f})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||String(j.success)!=="true")throw new Error(j.message||r.status);
+    ev.target.reset();$("repOut").innerHTML=`<p class="ok">제보가 전송됐어요. 고마워요! 확인되면 일정에 반영할게요.</p>`}
+  catch(e){$("repOut").innerHTML=`<p class="lede">자동 전송이 안 됐어요. 아래 버튼으로 메일을 보내거나 내용을 복사해 주세요.</p><div class="out">${esc(txt)}</div>${REPORT_TO.includes("@")?`<a class="toggle" href="${esc(mail)}">메일 앱으로 보내기</a> `:""}<button class="toggle" id="repCopy" type="button">내용 복사</button>`;
+    const rc=$("repCopy");rc.onclick=async()=>{try{await navigator.clipboard.writeText(txt);rc.textContent="복사됨"}catch(e){rc.textContent="직접 선택해서 복사해 주세요"}}}
+  finally{btn.disabled=false;btn.textContent="제보 보내기"}});
 $("q").addEventListener("input",ev=>{q=ev.target.value.trim();const h=location.hash.slice(1);if(["steam","about","report"].includes(h))location.hash="#home";else render()});
 addEventListener("hashchange",()=>{render();scrollTo(0,0)});
 

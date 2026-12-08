@@ -42,7 +42,7 @@ nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
     <a class="logo" href="#home">겜달력<small>신작 · 테스트 · 쿠폰 · 스팀 세일</small></a>
     <div class="q"><input id="q" type="search" placeholder="게임, 쿠폰 코드 검색 · 초성도 돼요 (ㅇㅅ)" aria-label="검색" autocomplete="off"></div>
   </div>
-  <nav aria-label="메뉴"><a href="#home">홈</a><a href="#calendar">달력</a><a href="#games">게임</a><a href="#steam">스팀 세일</a><a href="#about">검증 기준</a><a href="#report">제보</a></nav>
+  <nav aria-label="메뉴"><a href="#home">홈</a><a href="#calendar">달력</a><a href="#games">게임</a><a href="#steam">스팀 세일</a></nav>
 </div></header>
 
 <style>
@@ -139,7 +139,7 @@ footer a{margin-right:12px}
 <footer><div class="wrap">
   <p id="upd"></p>
   <p>겜달력은 비공식 정보 사이트예요. 게임 명칭과 이미지의 권리는 각 게임사에 있어요. 쿠폰은 꼭 게임 안이나 공식 입력 페이지에서만 입력하세요.</p>
-  <p><a href="#about">검증 기준</a><a href="#report">정보 제보</a></p>
+  <p><a href="#about">정보 출처와 검증 방식</a></p>
   <p>데이터는 매일 3번(08:49 · 14:49 · 21:49) 공식 공지와 여러 출처를 확인해 갱신해요. 일정이 바뀔 수 있으니 중요한 건 출처 링크에서 한 번 더 확인해 주세요.</p>
 </div></footer>
 
@@ -222,7 +222,7 @@ function game(id){const g=G[id];if(!g)return `<h1>게임을 찾을 수 없어요
   const xs=E.filter(x=>x.g===id).sort((a,b)=>(P(a.e||a.s)||9e15)-(P(b.e||b.s)||9e15)),live=xs.filter(x=>!past(x)),old=xs.filter(past),cp=live.filter(x=>x.k==="coupon"),rest=live.filter(x=>x.k!=="coupon");
   return `<a class="back" href="#games">← 게임 목록</a><h1>${esc(g.name)}</h1><p class="lede">${g.pf.split(",").map(p=>PF[p]).join(" · ")}${g.pub?" · "+esc(g.pub):""} · ${esc(g.genre)}</p>
   ${(()=>{const L=[];if(g.home)L.push([g.home[0],g.home[1],1]);if(g.redeem)L.push(["쿠폰 입력 페이지",g.redeem,1]);g.links.forEach(([n,u])=>L.push([n,u,0]));return L.length?`<div class="links">${L.map(([n,u,m])=>`<a${m?' class="main"':""} href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div>`:`<p class="empty">아직 확인된 공식 페이지가 없어요.</p>`})()}
-  <h2 class="sec">쓸 수 있는 쿠폰<small>${cp.length}개</small></h2>${cp.length?list(cp):`<p class="empty">지금 확인된 쿠폰이 없어요. 새 쿠폰을 보셨다면 <a href="#report">제보</a>해 주세요.</p>`}
+  <h2 class="sec">쓸 수 있는 쿠폰<small>${cp.length}개</small></h2>${cp.length?list(cp):`<p class="empty">지금 확인된 쿠폰이 없어요. </p>`}
   <h2 class="sec">진행 중·다가오는 일정<small>${rest.length}개</small></h2>${list(rest)}
   ${old.length?`<h2 class="sec">지난 일정<small>${old.length}개</small></h2>${list(old)}`:""}`}
 

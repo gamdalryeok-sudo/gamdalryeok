@@ -250,7 +250,8 @@ function report(){return `<div class="prose"><h1>정보 제보</h1><p class="led
   <input type="text" id="rh" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
   <button id="repBtn">제보 보내기</button></form><div id="repOut"></div></div>`}
 
-const views={home,calendar:cal,games,steam,about,report};
+function thanks(){return `<div class="prose"><h1>제보가 전송됐어요</h1><p class="lede">고마워요! 확인되면 출처와 함께 일정에 반영할게요.</p><p><a class="toggle" href="#home">홈으로</a> <a class="toggle" href="#report">하나 더 제보하기</a></p></div>`}
+const views={home,calendar:cal,games,steam,about,report,thanks};
 function render(){const h=location.hash.slice(1)||"home",v=h.startsWith("g-")?"games":(views[h]?h:"home");
   $("app").innerHTML=h.startsWith("g-")?game(h.slice(2)):views[v]();
   document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))}
@@ -267,15 +268,13 @@ document.addEventListener("submit",async ev=>{if(ev.target.id!=="rep")return;ev.
   if($("rh").value)return;
   const g=$("rg"),f={"게임":g.options[g.selectedIndex].text,"종류":K[$("rk").value],"내용":$("rc").value,"마감":$("rd").value||"모름","출처":$("ru").value||"없음"};
   const txt=`[겜달력 제보]\n`+Object.entries(f).map(([k,v])=>`${k}: ${v}`).join("\n");
-  const btn=$("repBtn");btn.disabled=true;btn.textContent="보내는 중…";
-  const mail=`mailto:${REPORT_TO.includes("@")?REPORT_TO:""}?subject=${encodeURIComponent("[겜달력 제보] "+f["게임"])}&body=${encodeURIComponent(txt)}`;
-  try{const r=await fetch("https://formsubmit.co/ajax/"+REPORT_TO,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"[겜달력 제보] "+f["게임"]+" · "+f["종류"],_template:"table",_captcha:"false",...f})});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok||String(j.success)!=="true")throw new Error(j.message||r.status);
-    ev.target.reset();$("repOut").innerHTML=`<p class="ok">제보가 전송됐어요. 고마워요! 확인되면 일정에 반영할게요.</p>`}
-  catch(e){const why=String(e&&e.message||"");$("repOut").innerHTML=`<p class="lede">자동 전송이 안 됐어요.${/activat/i.test(why)?" (메일 수신 인증 대기 중)":""} 아래 버튼으로 메일을 보내거나 내용을 복사해 주세요.</p>${why?`<p class="lede" style="font-size:12px">사유: ${esc(why)}</p>`:""}<div class="out">${esc(txt)}</div>${REPORT_TO.includes("@")?`<a class="toggle" href="${esc(mail)}">메일 앱으로 보내기</a> `:""}<button class="toggle" id="repCopy" type="button">내용 복사</button>`;
-    const rc=$("repCopy");rc.onclick=async()=>{try{await navigator.clipboard.writeText(txt);rc.textContent="복사됨"}catch(e){rc.textContent="직접 선택해서 복사해 주세요"}}}
-  finally{btn.disabled=false;btn.textContent="제보 보내기"}});
+  // 일반 폼 전송(브라우저 차단·CORS 영향 없음): FormSubmit으로 보낸 뒤 사이트로 돌아온다
+  const fm=document.createElement("form");fm.method="POST";fm.action="https://formsubmit.co/"+REPORT_TO;fm.style.display="none";
+  const add=(k,v)=>{const x=document.createElement("input");x.type="hidden";x.name=k;x.value=v;fm.appendChild(x)};
+  add("_subject","[겜달력 제보] "+f["게임"]+" · "+f["종류"]);add("_template","table");add("_captcha","false");
+  add("_next",location.origin+location.pathname+"#thanks");
+  Object.entries(f).forEach(([k,v])=>add(k,v));
+  document.body.appendChild(fm);fm.submit()});
 $("q").addEventListener("input",ev=>{q=ev.target.value.trim();const h=location.hash.slice(1);if(["steam","about","report"].includes(h))location.hash="#home";else render()});
 addEventListener("hashchange",()=>{render();scrollTo(0,0)});
 

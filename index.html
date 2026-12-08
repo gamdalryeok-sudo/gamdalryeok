@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>겜달력</title>
-<meta name="claude:search" content="신작 출시, CBT·OBT 테스트, 게임 쿠폰 코드, 스팀 세일 일정을 날짜 순으로 모아 보여주는 게임 일정 사이트 시안. 이번 주 리스트, 월간 달력, 게임별 페이지, 스팀 세일 타임라인, 검증 기준, 제보 화면이 있고 쿠폰은 복사하고 사용함 표시를 할 수 있다. 모든 일정에 출처와 공식·교차·단일 출처 표시가 붙는다. 게임 캘린더, 쿠폰 모음 사이트와 비슷하다.">
+<meta name="claude:search" content="신작 출시, CBT·OBT 테스트, 게임 쿠폰 코드, 스팀 세일 일정을 날짜 순으로 모아 보여주는 게임 일정 사이트. 이번 주 리스트, 월간 달력, 게임별 페이지, 스팀 세일 타임라인, 검증 기준, 제보 화면이 있고 쿠폰은 복사하고 사용함 표시를 할 수 있다. 모든 일정에 출처와 공식·교차·단일 출처 표시가 붙는다. 게임 캘린더, 쿠폰 모음 사이트와 비슷하다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -140,7 +140,7 @@ footer a{margin-right:12px}
   <p id="upd"></p>
   <p>겜달력은 비공식 정보 사이트예요. 게임 명칭과 이미지의 권리는 각 게임사에 있어요. 쿠폰은 꼭 게임 안이나 공식 입력 페이지에서만 입력하세요.</p>
   <p><a href="#about">검증 기준</a><a href="#report">정보 제보</a></p>
-  <p>시안 안내: 이 페이지의 데이터는 2026년 12월 8일 웹 검색으로 모은 예시이며, 실제 운영 전 공식 공지로 다시 확인해야 해요.</p>
+  <p>데이터는 매일 3번(08:49 · 14:49 · 21:49) 공식 공지와 여러 출처를 확인해 갱신해요. 일정이 바뀔 수 있으니 중요한 건 출처 링크에서 한 번 더 확인해 주세요.</p>
 </div></footer>
 
 <script>
@@ -262,7 +262,7 @@ document.addEventListener("click",async ev=>{const t=ev.target;
 document.addEventListener("change",ev=>{const u=ev.target.dataset&&ev.target.dataset.used;if(u!=null){store.set("used:"+u,ev.target.checked?"1":null);ev.target.closest(".item").classList.toggle("done",ev.target.checked)}});
 document.addEventListener("submit",ev=>{if(ev.target.id!=="rep")return;ev.preventDefault();
   const g=$("rg"),txt=`[겜달력 제보]\n게임: ${g.options[g.selectedIndex].text}\n종류: ${K[$("rk").value]}\n내용: ${$("rc").value}\n마감: ${$("rd").value||"모름"}\n출처: ${$("ru").value||"없음"}`;
-  $("repOut").innerHTML=`<div class="out">${esc(txt)}</div><p class="lede">시안이라 아직 서버로 전송되지는 않아요. 실제 서비스에서는 이 내용이 검토 대기열로 들어가고, 확인 전까지 "단일 출처"로 표시돼요.</p><button class="toggle" id="repCopy">내용 복사</button>`;
+  $("repOut").innerHTML=`<div class="out">${esc(txt)}</div><p class="lede">아직 제보 접수 서버가 없어서 자동으로 전송되지는 않아요. 위 내용을 복사해 두세요. 제보 접수는 곧 열릴 예정이에요.</p><button class="toggle" id="repCopy">내용 복사</button>`;
   $("repCopy").onclick=async()=>{try{await navigator.clipboard.writeText(txt);$("repCopy").textContent="복사됨"}catch(e){$("repCopy").textContent="직접 선택해서 복사해 주세요"}}});
 $("q").addEventListener("input",ev=>{q=ev.target.value.trim();const h=location.hash.slice(1);if(["steam","about","report"].includes(h))location.hash="#home";else render()});
 addEventListener("hashchange",()=>{render();scrollTo(0,0)});

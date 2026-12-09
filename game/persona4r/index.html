@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Persona 4 Revival 출시일 | 겜달력</title>
+<meta name="description" content="Persona 4 Revival 신작 출시 2027.2/18(목) · 출시 (PS5·엑스박스·PC). 출시·테스트·쿠폰 일정을 출처와 함께 정리했어요.">
+<link rel="canonical" href="https://gamdalryeok.gamdal.workers.dev/game/persona4r/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="겜달력">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="Persona 4 Revival 출시일 | 겜달력">
+<meta property="og:description" content="Persona 4 Revival 신작 출시 2027.2/18(목) · 출시 (PS5·엑스박스·PC). 출시·테스트·쿠폰 일정을 출처와 함께 정리했어요.">
+<meta property="og:url" content="https://gamdalryeok.gamdal.workers.dev/game/persona4r/">
+<meta property="og:image" content="https://gamdalryeok.gamdal.workers.dev/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#2b4bff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 게이머 알림판, 빠르고 믿을 수 있게
+   IDEA: 퀘스트 로그 — 남은 시간과 출처가 붙은 할 일 목록
+   PICTURE: 큰 D-day 숫자가 걸린 마감 리스트
+   COLOUR and TYPE: 흰 바탕+코발트, 종류별 색 점, IBM Plex Sans KR
+   LAYOUT: 상단 바+탭, 한 칼럼 리스트, 폰 우선 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111318);--ink:light-dark(#15161a,#eceef3);--mut:light-dark(#5d6270,#9aa0ad);--line:light-dark(#e6e7eb,#262a33);--card:light-dark(#f5f6f8,#1a1d24);--pri:light-dark(#2b4bff,#7b91ff);--ok:light-dark(#0b8a5c,#3fd19a);--warn:light-dark(#b45309,#fbbf24);
+--k-coupon:light-dark(#e0442a,#ff7a5f);--k-event:light-dark(#b97800,#ffc23d);--k-prereg:light-dark(#7a35e8,#b38cff);--k-pickup:light-dark(#c2187a,#ff6fb2);--k-release:light-dark(#2b4bff,#7b91ff);--k-update:light-dark(#0e7490,#38c6e0);--k-live:light-dark(#9333ea,#c58cff);--k-sched:light-dark(#4b5563,#a3a9b5);--k-test:light-dark(#6b7280,#a3a9b5);--k-steam:light-dark(#0b8a7c,#3fd1bf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,16px)}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ok{color:var(--ok);font-weight:600}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--pri);color:#fff;position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;gap:14px;padding-top:12px;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:700;text-decoration:none;color:#fff;white-space:nowrap}
+.logo small{font-size:13px;font-weight:400;opacity:.85;margin-left:8px}
+.q{flex:1 1 260px;display:flex}
+.q input{width:100%;min-height:44px;border:0;border-radius:10px;padding:0 14px;font-size:16px;background:#fff;color:#15161a}
+nav{display:flex;gap:2px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;padding:11px 14px;border-radius:10px 10px 0 0;font-weight:600;opacity:.82;font-size:15px}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+</style>
+<header><div class="wrap">
+  <div class="top">
+    <a class="logo" href="/">겜달력<small>신작 · 테스트 · 쿠폰 · 스팀 세일</small></a>
+    <div class="q"><input id="q" type="search" placeholder="게임, 쿠폰 코드 검색 · 초성도 돼요 (ㅇㅅ)" aria-label="검색" autocomplete="off"></div>
+  </div>
+  <nav aria-label="메뉴"><a href="/">홈</a><a href="/calendar/">달력</a><a href="/games/">게임</a><a href="/steam/">스팀 세일</a><a href="/report/">제보</a></nav>
+</div></header>
+
+<style>
+main{padding-bottom:56px}
+.loading{padding:40px 0;color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.stat{background:var(--card);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-size:clamp(26px,6vw,36px);line-height:1.05;color:var(--c,var(--ink))}
+.stat span{font-size:13px;color:var(--mut)}
+.banner{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-top:12px;padding:13px 16px;border-radius:14px;background:var(--k-steam);color:#fff;text-decoration:none}
+.banner b{font-size:17px}.banner span{font-size:14px;opacity:.92}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:7px 13px;min-height:40px;font-size:14px;display:flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.pf[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--c);display:inline-block}
+h1{font-size:clamp(26px,5vw,34px);line-height:1.1;margin:26px 0 6px}
+h2.sec{font-size:22px;line-height:1.2;margin:34px 0 4px;padding-top:10px;border-top:3px solid var(--ink)}
+h2.sec small,h3.grp small{font-size:14px;color:var(--mut);font-weight:400;margin-left:6px}
+h3.grp{font-size:15px;margin:18px 0 6px;color:var(--mut)}
+.lede{color:var(--mut);margin:4px 0 0;font-size:15px}
+.toggle{margin-top:24px;border:1px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px;padding:0 16px}
+</style>
+<style>
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:6px 14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.item.past{opacity:.55}
+.dd{font-weight:700;font-size:21px;line-height:1;color:var(--c);white-space:nowrap;padding-top:2px}
+.dd small{display:block;font-size:12px;font-weight:600;margin-top:5px;color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.kind{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--c)}
+.pfs i{font-style:normal;font-size:11px;font-weight:600;border-radius:5px;padding:1px 5px;background:var(--card);color:var(--mut);margin-right:3px}
+.pfs i.x{background:var(--pri);color:#fff}
+.ttl{font-weight:600;margin:3px 0 2px}
+.ttl a{text-decoration:none}.ttl a:hover{text-decoration:underline}
+.meta{font-size:13px;color:var(--mut)}
+.badge{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap;color:var(--mut)}
+.badge.l1{border-color:var(--ok);color:var(--ok)}.badge.l3{border-color:var(--warn);color:var(--warn)}.badge.est{border-style:dashed}
+details.src{margin-top:4px;font-size:13px}
+details.src summary{cursor:pointer;color:var(--mut);list-style:none;display:inline-flex;gap:6px;align-items:center;min-height:28px}
+details.src summary::-webkit-details-marker{display:none}
+details.src ul{margin:4px 0 0;padding-left:18px}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.code{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.code code{font:600 15px/1 ui-monospace,Menlo,monospace;background:var(--card);border:1px dashed var(--c);padding:9px 10px;border-radius:8px;overflow-wrap:anywhere}
+.copy{border:0;background:var(--c);color:#fff;border-radius:8px;min-height:40px;padding:0 12px;font-size:14px;font-weight:600}
+.used{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px;min-height:32px;cursor:pointer}
+.used input{width:18px;height:18px}
+.item.done code{text-decoration:line-through;opacity:.6}
+.empty{color:var(--mut);padding:16px 0}
+@media(max-width:620px){.item{grid-template-columns:58px minmax(0,1fr)}.side{grid-column:2;align-items:flex-start}.code{justify-content:flex-start}.dd{font-size:18px}.stats{gap:6px}.stat{padding:10px 12px}}
+</style>
+<style>
+.calhead{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px}
+.calhead h1{margin:0}
+.calhead button{border:1px solid var(--line);background:var(--bg);border-radius:10px;min-width:44px;min-height:44px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wd{font-size:13px;color:var(--mut);text-align:center;padding:4px 0}
+.day{border:1px solid var(--line);background:var(--bg);border-radius:10px;min-height:66px;padding:6px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.day.out{opacity:.35}.day.today{border:2px solid var(--pri)}
+.day[aria-pressed=true]{background:var(--card);border-color:var(--ink)}
+.day b{font-size:14px;font-weight:600}.dots{display:flex;flex-wrap:wrap;gap:3px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:12px 0}
+.legend span{display:flex;align-items:center;gap:6px}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px;margin-top:10px}
+.gc{display:block;background:var(--card);border-radius:14px;padding:14px 16px;text-decoration:none;border:1px solid transparent}
+.gc:hover{border-color:var(--pri)}
+.gc b{display:block;font-size:17px}.gc .meta{margin-top:4px}
+.gc .n{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;color:var(--k-coupon)}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.links a.main{border-color:var(--ink);font-weight:600}
+.golinks{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:13px}
+.golinks a.go{color:var(--ink);text-decoration:underline;text-underline-offset:2px;min-height:28px;display:inline-flex;align-items:center}
+.links a{font-size:14px;border:1px solid var(--line);border-radius:99px;padding:8px 14px;text-decoration:none;background:var(--bg)}
+.back{display:inline-block;margin-top:18px;font-size:14px;color:var(--mut);text-decoration:none}
+.tl{list-style:none;margin:20px 0 0;padding:0 0 0 20px;border-left:3px solid var(--line)}
+.tl li{position:relative;padding:0 0 18px 10px}
+.tl li::before{content:"";position:absolute;left:-29px;top:5px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--k-steam)}
+.tl li.big::before{background:var(--k-steam)}.tl li.big .ttl{font-size:18px}
+.tl .when{font-size:14px;color:var(--k-steam);font-weight:600}
+.tl li.past{opacity:.45}
+.prose{max-width:680px}.prose h2{font-size:19px;margin:28px 0 6px}.prose p,.prose li{color:var(--ink)}
+.lvls{display:grid;gap:10px;margin-top:12px}
+.lvls div{background:var(--card);border-radius:12px;padding:12px 14px}
+form.rep{display:grid;gap:14px;max-width:560px;margin-top:16px}
+form.rep label{display:grid;gap:6px;font-weight:600;font-size:15px}
+form.rep input,form.rep select,form.rep textarea{font-size:16px;font-weight:400;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+form.rep button{min-height:48px;border:0;border-radius:10px;background:var(--pri);color:#fff;font-weight:700}
+.out{background:var(--card);border-radius:12px;padding:14px;margin-top:14px;white-space:pre-wrap;font-size:14px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--mut)}
+footer a{margin-right:12px}
+</style>
+<main class="wrap" id="app"><h1>Persona 4 Revival</h1><p>PC · 콘솔 · 아틀러스 · PC·콘솔</p><p><a href="https://store.steampowered.com/app/2963950/" rel="noopener">스팀 페이지</a></p><h2>쓸 수 있는 쿠폰 (0개)</h2><p>현재 확인된 일정이 없어요.</p><h2>진행 중 · 다가오는 일정</h2><ul><li>[신작 출시] Persona 4 Revival · 출시 (PS5·엑스박스·PC) · 2027.2/18(목)</li><li>[신작 출시] Persona 4 Revival · 스위치 2판 출시 · 2027.5/20(목)</li></ul><p><a href="/games/">← 게임 목록</a></p></main>
+<footer><div class="wrap">
+  <p id="upd"></p>
+  <p>겜달력은 비공식 정보 사이트예요. 게임 명칭과 이미지의 권리는 각 게임사에 있어요. 쿠폰은 꼭 게임 안이나 공식 입력 페이지에서만 입력하세요.</p>
+  <p><a href="/about/">정보 출처와 검증 방식</a><a href="/report/">정보 제보</a><a id="mail" href="/report/">문의 · 정정 요청</a></p>
+  <p>데이터는 매일 3번(08:49 · 14:49 · 21:49) 공식 공지와 여러 출처를 확인해 갱신해요. 일정이 바뀔 수 있으니 중요한 건 출처 링크에서 한 번 더 확인해 주세요.</p>
+</div></footer>
+
+<script>
+{
+const UPDATED="2026-12-09 15:47";
+const K={coupon:"쿠폰",release:"신작 출시",test:"테스트",steam:"스팀 세일"};
+const PF={m:"모바일",pc:"PC",con:"콘솔"};
+const LV={1:"공식 확인",2:"교차 확인",3:"단일 출처"};
+const SOON=["release","test"];
+const CONTACT=["rpaekffur1","gmail.com"]; // 문의 메일 (스팸 수집 방지를 위해 나눠 둠)
+const REPORT_TO=CONTACT.join("@");
+const W3F_KEY="47c2dead-9039-4673-842d-93d017251460"; // Web3Forms access key (web3forms.com에서 발급, 공개돼도 안전)
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P=s=>{if(!s)return null;const[d,t]=s.split("T");const[y,m,dd]=d.split("-").map(Number);if(!t)return new Date(y,m-1,dd,23,59);const[h,mi]=t.split(":").map(Number);return new Date(y,m-1,dd,h,mi)};
+const P0=s=>{if(!s)return null;const[y,m,d]=s.split("T")[0].split("-").map(Number);return new Date(y,m-1,d)};
+const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const now=new Date(),today=day0(now);
+const WD="일월화수목금토";
+const fmt=s=>{const d=P(s);let o=`${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`;if(s.includes("T"))o+=" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");if(d.getFullYear()!==today.getFullYear())o=d.getFullYear()+"."+o;return o};
+const dleft=d=>Math.round((day0(d)-today)/864e5);
+const CHO="ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+const cho=s=>[...s].map(c=>{const n=c.charCodeAt(0)-44032;return n>=0&&n<11172?CHO[Math.floor(n/588)]:c}).join("");
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+let G={},E=[],q="",pfSel="all",showPast=false,cm=new Date(today.getFullYear(),today.getMonth(),1),sel=today;
+
+function past(x){const e=P(x.e);if(e)return e<now;if(x.s&&SOON.includes(x.k))return P(x.s)<today;return false}
+function focus(x){const s=P(x.s),e=P(x.e);
+  if(e){if(s&&s>now&&x.k!=="coupon")return{d:s,lab:"시작"};return{d:e,lab:x.k==="coupon"?"마감":"종료"}}
+  if(x.k==="coupon")return{d:null,lab:x.eu?"기한 미발표":"상시"};
+  if(s)return{d:s,lab:{release:"출시",test:"시작"}[x.k]};
+  return{d:null,lab:x.k==="test"?"일정 미정":"출시일 미정"}}
+const pfOf=x=>(x.pfo||G[x.g].pf).split(",");
+function match(x){if(pfSel!=="all"&&!pfOf(x).includes(pfSel))return false;
+  if(!q)return true;const t=(G[x.g].name+" "+x.t+" "+(x.code||"")).toLowerCase().replace(/\s/g,""),k=q.toLowerCase().replace(/\s/g,"");return t.includes(k)||cho(t).includes(k)}
+
+function row(x){const f=focus(x),ps=pfOf(x),pastx=past(x),used=x.code&&store.get("used:"+x.code)==="1";
+  let dd;if(pastx)dd=`끝<small>${f.d?esc(fmt(x.e||x.s)):""}</small>`;else if(!f.d)dd=`∞<small>${esc(f.lab)}</small>`;else{const n=dleft(f.d);dd=`${n===0?"오늘":"D-"+n}<small>${esc(f.lab)}</small>`}
+  const when=f.d?`${f.lab} ${fmt(f.lab==="시작"?x.s:(x.e||x.s))}`:(x.k==="coupon"?(x.eu?"마감일 미발표 · 공지 확인 필요":"기한 없는 상시 코드"):x.k==="test"?"모집 중 · 일정 미정":"출시일 미정");
+  const pills=`<span class="pfs">${ps.map(p=>`<i>${PF[p]}</i>`).join("")}${ps.includes("m")&&ps.includes("pc")?`<i class="x">PC·모바일 연동</i>`:""}</span>`;
+  const badge=`<span class="badge l${x.lv}">${LV[x.lv]}</span>${x.est?`<span class="badge est">예상 일정</span>`:""}`;
+  const src=`<details class="src"><summary>${badge}<span>출처 ${x.src.length}곳 ›</span></summary><ul>${x.src.map(([n,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("")}</ul></details>`;
+  const gg=G[x.g],lk=[];
+  if(x.k==="coupon"&&gg.redeem)lk.push(`<a class="go" href="${esc(gg.redeem)}" target="_blank" rel="noopener">쿠폰 입력하러 가기 ↗</a>`);
+  if(gg.home)lk.push(`<a class="go" href="${esc(gg.home[1])}" target="_blank" rel="noopener">${esc(gg.home[0])} ↗</a>`);
+  const golinks=lk.length?`<div class="golinks">${lk.join("")}</div>`:"";
+  const side=x.code?`<div class="side"><div class="code"><code>${esc(x.code)}</code><button class="copy" data-code="${esc(x.code)}">복사</button></div><label class="used"><input type="checkbox" data-used="${esc(x.code)}" ${used?"checked":""}>사용함</label></div>`:"";
+  return `<li class="item${pastx?" past":""}${used?" done":""}" style="--c:var(--k-${x.k})"><div class="dd">${dd}</div><div><div class="tags"><span class="kind"><i class="dot"></i>${K[x.k]}</span>${pills}</div><div class="ttl"><a href="/game/${esc(x.g)}/">${esc(G[x.g].name)}</a> · ${esc(x.t)}</div><div class="meta">${esc(when)}${x.r?" · "+esc(x.r):""}</div>${golinks}${src}</div>${side}</li>`}
+const list=xs=>xs.length?`<ul class="list">${xs.map(row).join("")}</ul>`:`<p class="empty">조건에 맞는 일정이 없어요.</p>`;
+function groups(xs){const B=[["오늘",n=>n===0],["7일 안",n=>n>0&&n<=7],["30일 안",n=>n>7&&n<=30],["그 뒤",n=>n>30]];
+  const w=xs.map(x=>({x,f:focus(x)})).filter(o=>o.f.d).sort((a,b)=>a.f.d-b.f.d);
+  return B.map(([n,fn])=>{const g=w.filter(o=>fn(dleft(o.f.d)));return g.length?`<h3 class="grp">${n}<small>${g.length}개</small></h3>`+list(g.map(o=>o.x)):""}).join("")}
+
+function chips(){return `<div class="chips" id="pfChips">${[["all","전체"],...Object.entries(PF)].map(([k,v])=>`<button class="chip pf" data-pf="${k}" aria-pressed="${pfSel===k}">${v}</button>`).join("")}</div>`}
+
+function home(){const xs=E.filter(x=>x.k!=="steam"&&match(x)),live=xs.filter(x=>!past(x)),hasD=x=>!!focus(x).d;
+  const cp=live.filter(x=>x.k==="coupon"),rel=live.filter(x=>x.k==="release"),ts=live.filter(x=>x.k==="test");
+  const rel30=rel.filter(x=>hasD(x)&&dleft(focus(x).d)<=30).length;
+  const st=E.filter(x=>x.k==="steam"&&P(x.e)>=now).sort((a,b)=>P(a.s)-P(b.s))[0],stLive=st&&P(st.s)<=now;
+  const banner=st?`<a class="banner" href="/steam/"><b>스팀 ${esc(st.t)} ${stLive?"진행 중":"D-"+dleft(P(st.s))}</b><span>${esc(fmt(st.s))} ~ ${esc(fmt(st.e))} · 전체 일정 ›</span></a>`:"";
+  const old=xs.filter(past).sort((a,b)=>(P(b.e||b.s)||0)-(P(a.e||a.s)||0));
+  return `<div class="stats"><div class="stat" style="--c:var(--k-coupon)"><b>${cp.length}</b><span>쓸 수 있는 쿠폰</span></div><div class="stat" style="--c:var(--k-release)"><b>${rel30}</b><span>30일 안 신작</span></div><div class="stat" style="--c:var(--k-steam)"><b>${st?(stLive?"진행 중":"D-"+dleft(P(st.s))):"-"}</b><span>다음 스팀 세일</span></div></div>${banner}${chips()}
+  <h2 class="sec">쿠폰<small>마감 순 · ${cp.length}개</small></h2>${groups(cp.filter(hasD))}<h3 class="grp">기한 없는 쿠폰<small>${cp.filter(x=>!hasD(x)).length}개</small></h3>${list(cp.filter(x=>!hasD(x)))}
+  <h2 class="sec">신작 출시<small>PC · 콘솔 · 모바일</small></h2>${groups(rel.filter(hasD))||""}${rel.some(x=>!hasD(x))?`<h3 class="grp">출시일 미정 · 사전등록 중</h3>${list(rel.filter(x=>!hasD(x)))}`:""}
+  <h2 class="sec">테스트<small>CBT · OBT · 신작 먼저 해보기</small></h2>${groups(ts.filter(hasD))}${ts.some(x=>!hasD(x))?`<h3 class="grp">참가자 모집 중 · 일정 미정</h3>${list(ts.filter(x=>!hasD(x)))}`:""}${ts.length?"":`<p class="empty">진행 중이거나 예정된 테스트가 없어요.</p>`}
+  <button class="toggle" id="pastBtn" aria-expanded="${showPast}">${showPast?"지난 일정 숨기기":`지난 일정 보기 (${old.length})`}</button>${showPast?list(old):""}`}
+
+function cal(){const key=d=>`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+  const on=d=>{const k=key(d);return E.filter(x=>match(x)&&((x.s&&key(P0(x.s))===k)||(x.e&&key(P0(x.e))===k)))};
+  const st=new Date(cm);st.setDate(1-cm.getDay());let h=[...WD].map(w=>`<div class="wd">${w}</div>`).join("");
+  for(let i=0;i<42;i++){const d=new Date(st);d.setDate(st.getDate()+i);const ev=on(d);
+    h+=`<button class="day${d.getMonth()!==cm.getMonth()?" out":""}${key(d)===key(today)?" today":""}" data-d="${d.getFullYear()}-${d.getMonth()}-${d.getDate()}" aria-pressed="${key(d)===key(sel)}" aria-label="${d.getMonth()+1}월 ${d.getDate()}일 일정 ${ev.length}개"><b>${d.getDate()}</b><span class="dots">${ev.slice(0,8).map(x=>`<i class="dot" style="--c:var(--k-${x.k})"></i>`).join("")}</span></button>`}
+  const ev=on(sel);
+  return `<div class="calhead"><button id="prev" aria-label="이전 달">‹</button><h1>${cm.getFullYear()}년 ${cm.getMonth()+1}월</h1><button id="next" aria-label="다음 달">›</button></div><div class="grid" id="cal">${h}</div>
+  <div class="legend">${Object.entries(K).map(([k,v])=>`<span><i class="dot" style="--c:var(--k-${k})"></i>${v}</span>`).join("")}</div>
+  <h2 class="sec">${sel.getMonth()+1}월 ${sel.getDate()}일<small>${ev.length}개 · 시작일과 마감일에 표시돼요</small></h2>${list(ev)}`}
+
+function games(){const by={};Object.values(G).filter(g=>g.id!=="steam").forEach(g=>{const xs=E.filter(x=>x.g===g.id&&match(x));if(q&&!xs.length&&!cho(g.name).includes(q)&&!g.name.includes(q))return;(by[g.genre]=by[g.genre]||[]).push({g,xs})});
+  return `<h1>게임별로 보기</h1><p class="lede">게임을 누르면 쿠폰, 출시, 테스트 일정을 한 페이지에서 볼 수 있어요.</p>`+["서브컬처","MMORPG","캐주얼","PC·콘솔"].filter(k=>by[k]).map(k=>`<h2 class="sec">${k}<small>${by[k].length}개</small></h2><div class="gg">${by[k].map(({g,xs})=>{const live=xs.filter(x=>!past(x)),c=live.filter(x=>x.k==="coupon").length;return `<a class="gc" href="/game/${esc(g.id)}/"><b>${esc(g.name)}</b><div class="meta">${g.pf.split(",").map(p=>PF[p]).join(" · ")}${g.pub?" · "+esc(g.pub):""}</div><span class="n">${c?`쿠폰 ${c}개 · `:""}진행 중 일정 ${live.length}개</span></a>`}).join("")}</div>`).join("")}
+
+function game(id){const g=G[id];if(!g)return `<h1>게임을 찾을 수 없어요</h1><a class="back" href="/games/">← 게임 목록</a>`;
+  const xs=E.filter(x=>x.g===id).sort((a,b)=>(P(a.e||a.s)||9e15)-(P(b.e||b.s)||9e15)),live=xs.filter(x=>!past(x)),old=xs.filter(past),cp=live.filter(x=>x.k==="coupon"),rest=live.filter(x=>x.k!=="coupon");
+  return `<a class="back" href="/games/">← 게임 목록</a><h1>${esc(g.name)}</h1><p class="lede">${g.pf.split(",").map(p=>PF[p]).join(" · ")}${g.pub?" · "+esc(g.pub):""} · ${esc(g.genre)}</p>
+  ${(()=>{const L=[];if(g.home)L.push([g.home[0],g.home[1],1]);if(g.redeem)L.push(["쿠폰 입력 페이지",g.redeem,1]);g.links.forEach(([n,u])=>L.push([n,u,0]));return L.length?`<div class="links">${L.map(([n,u,m])=>`<a${m?' class="main"':""} href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div>`:`<p class="empty">아직 확인된 공식 페이지가 없어요.</p>`})()}
+  <h2 class="sec">쓸 수 있는 쿠폰<small>${cp.length}개</small></h2>${cp.length?list(cp):`<p class="empty">지금 확인된 쿠폰이 없어요. </p>`}
+  <h2 class="sec">진행 중·다가오는 일정<small>${rest.length}개</small></h2>${list(rest)}
+  ${old.length?`<h2 class="sec">지난 일정<small>${old.length}개</small></h2>${list(old)}`:""}`}
+
+function steam(){const xs=E.filter(x=>x.k==="steam");
+  return `<h1>스팀 세일 일정</h1><p class="lede">밸브가 미리 공개한 시즌 세일과 테마 페스티벌이에요. 큰 점이 시즌 세일이에요.</p><ul class="tl">${xs.map(x=>{const pa=P(x.e)<now,li=P(x.s)<=now&&!pa;return `<li class="${x.big?"big":""}${pa?" past":""}"><div class="when">${esc(fmt(x.s))} ~ ${esc(fmt(x.e))}${li?" · 진행 중":pa?" · 끝남":" · D-"+dleft(P(x.s))}</div><div class="ttl">${esc(x.t)}</div><details class="src"><summary><span class="badge l${x.lv}">${LV[x.lv]}</span><span>출처 ${x.src.length}곳 ›</span></summary><ul>${x.src.map(([n,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("")}</ul></details></li>`}).join("")}</ul>`}
+
+function about(){const c=[1,2,3].map(l=>E.filter(x=>x.lv===l).length);
+  return `<div class="prose"><h1>정보 출처와 검증 방식</h1><p class="lede">겜달력은 모든 일정에 출처를 붙이고, 얼마나 확인됐는지를 세 단계로 표시해요.</p>
+  <div class="lvls"><div><span class="badge l1">공식 확인</span> 게임사 공식 공지, 공식 홈페이지, 공식 SNS에서 직접 확인했어요. (현재 ${c[0]}개)</div><div><span class="badge l2">교차 확인</span> 공식 원문은 못 열었지만 서로 다른 언론·커뮤니티 출처 두 곳 이상이 같은 내용이에요. (현재 ${c[1]}개)</div><div><span class="badge l3">단일 출처</span> 출처가 한 곳뿐이거나 출처끼리 엇갈려요. 입력 전에 한 번 더 확인해 주세요. (현재 ${c[2]}개)</div><div><span class="badge est">예상 일정</span> 공식 발표가 아니라 버전 주기 등으로 추정한 날짜예요.</div></div>
+  <h2>다루는 정보</h2><p>신작 출시(사전등록 포함), 신작 테스트(CBT·OBT), 쿠폰, 스팀 세일만 다뤄요. 픽업 일정, 버전 업데이트, 게임 안 이벤트, 쇼케이스·방송처럼 그 게임을 하는 사람에게만 필요한 정보는 넣지 않아요.</p>
+  <h2>확인 순서</h2><ol><li>게임사 공식 공지와 공식 홈페이지</li><li>공식 SNS(X, 유튜브)와 언론 기사</li><li>커뮤니티·팬사이트(인벤, 아카라이브, 루리웹, 깨비지지 등)로 교차 확인</li></ol>
+  <h2>플랫폼 표시</h2><p>공식 자료에 플랫폼이 나오지 않은 일부 게임은 알려진 정보로 추정해 표시했어요. 확인되는 대로 고쳐요.</p>
+  <h2>시간 기준</h2><p>모든 시간은 한국 시간(KST)이에요. 해외 출처의 UTC+8 등은 한국 시간으로 바꿔 적었어요.</p>
+  <h2>팬사이트 정보</h2><p>팬사이트가 직접 만든 도감, 계산기 같은 자료는 가져오지 않고 링크로 안내해요. 쿠폰과 일정처럼 공식 공지로 확인되는 사실만 정리해요.</p>
+  <h2>문의 · 정정 요청</h2><p>틀린 정보, 게임사·권리자의 정정·삭제 요청은 <a href="mailto:${REPORT_TO}">${REPORT_TO.replace("@"," [at] ")}</a> 또는 <a href="/report/">제보</a>로 알려주세요. 확인되는 대로 바로 고쳐요.</p>
+  <h2>마지막 확인</h2><p>${UPDATED} (KST)</p></div>`}
+
+function report(){return `<div class="prose"><h1>정보 제보</h1><p class="lede">새 쿠폰, 바뀐 마감일, 틀린 정보를 알려주세요. 출처 링크가 있으면 더 빨리 확인할 수 있어요.</p>
+  <form class="rep" id="rep"><label>게임<select id="rg">${Object.values(G).filter(g=>g.id!=="steam").map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}<option value="new">목록에 없는 게임</option></select></label>
+  <label>종류<select id="rk">${Object.entries(K).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></label>
+  <label>쿠폰 코드 또는 내용<input id="rc" required placeholder="예: NEWCODE2026 / 이벤트 마감 12/31"></label>
+  <label>마감 일시 (알면)<input id="rd" type="datetime-local"></label>
+  <label>출처 링크<input id="ru" type="url" placeholder="https://"></label>
+  <input type="text" id="rh" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+  <button id="repBtn">제보 보내기</button></form><div id="repOut"></div></div>`}
+
+function thanks(){return `<div class="prose"><h1>제보가 전송됐어요</h1><p class="lede">고마워요! 확인되면 출처와 함께 일정에 반영할게요.</p><p><a class="toggle" href="/">홈으로</a> <a class="toggle" href="/report/">하나 더 제보하기</a></p></div>`}
+function notfound(){return `<div class="prose"><h1>페이지를 찾을 수 없어요</h1><p class="lede">주소가 바뀌었거나 없는 페이지예요.</p><p><a class="toggle" href="/">홈으로</a> <a class="toggle" href="/games/">게임 목록</a></p></div>`}
+const views={home,calendar:cal,games,steam,about,report,thanks,notfound};
+const TITLES={home:"겜달력 — 게임 쿠폰 · 신작 출시 · 테스트 · 스팀 세일 일정",calendar:"게임 일정 달력 | 겜달력",games:"게임 목록 | 겜달력",steam:"스팀 세일 일정 | 겜달력",about:"정보 출처와 검증 방식 | 겜달력",report:"정보 제보 | 겜달력",thanks:"제보 완료 | 겜달력",notfound:"페이지를 찾을 수 없어요 | 겜달력"};
+function route(){const p=location.pathname.replace(/index\.html$/,"");let m;
+  if(p==="/"||p==="")return{v:"home"};
+  if(m=p.match(/^\/game\/([^/]+)\/?$/))return{v:"game",id:decodeURIComponent(m[1])};
+  if(m=p.match(/^\/([a-z]+)\/?$/))return views[m[1]]&&m[1]!=="home"&&m[1]!=="notfound"?{v:m[1]}:{v:"notfound"};
+  return{v:"notfound"}}
+function render(){const r=route();
+  $("app").innerHTML=r.v==="game"?game(r.id):views[r.v]();
+  document.title=r.v==="game"?(G[r.id]?`${G[r.id].name} ${[["coupon","쿠폰 코드"],["release","출시일"],["test","테스트 일정"]].filter(([k])=>E.some(x=>x.g===r.id&&x.k===k)).map(a=>a[1]).join(" · ")||"일정"} | 겜달력`:TITLES.notfound):TITLES[r.v];
+  const nv=r.v==="game"?"games":r.v,href={home:"/",calendar:"/calendar/",games:"/games/",steam:"/steam/",report:"/report/"}[nv];
+  document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")===href?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))}
+function go(u){if(u!==location.pathname)history.pushState(null,"",u);render();scrollTo(0,0)}
+document.addEventListener("click",async ev=>{const t=ev.target;
+  const a=t.closest("a[href^='/']");if(a&&!a.target&&!ev.metaKey&&!ev.ctrlKey&&!ev.shiftKey&&ev.button===0){ev.preventDefault();go(a.getAttribute("href"));return}
+  const c=t.closest(".copy");if(c){try{await navigator.clipboard.writeText(c.dataset.code);c.textContent="복사됨"}catch(e){c.textContent="길게 눌러 복사"}setTimeout(()=>c.textContent="복사",1600);return}
+  const pf=t.closest("[data-pf]");if(pf){pfSel=pf.dataset.pf;render();return}
+  if(t.closest("#pastBtn")){showPast=!showPast;render();return}
+  if(t.closest("#prev")){cm.setMonth(cm.getMonth()-1);render();return}
+  if(t.closest("#next")){cm.setMonth(cm.getMonth()+1);render();return}
+  const d=t.closest(".day");if(d){const[y,m,dd]=d.dataset.d.split("-").map(Number);sel=new Date(y,m,dd);render()}});
+document.addEventListener("change",ev=>{const u=ev.target.dataset&&ev.target.dataset.used;if(u!=null){store.set("used:"+u,ev.target.checked?"1":null);ev.target.closest(".item").classList.toggle("done",ev.target.checked)}});
+document.addEventListener("submit",async ev=>{if(ev.target.id!=="rep")return;ev.preventDefault();
+  if($("rh").value)return;
+  const g=$("rg"),f={"게임":g.options[g.selectedIndex].text,"종류":K[$("rk").value],"내용":$("rc").value,"마감":$("rd").value||"모름","출처":$("ru").value||"없음"};
+  const txt=`[겜달력 제보]\n`+Object.entries(f).map(([k,v])=>`${k}: ${v}`).join("\n");
+  const out=why=>{const mail=`mailto:${REPORT_TO}?subject=${encodeURIComponent("[겜달력 제보] "+f["게임"])}&body=${encodeURIComponent(txt)}`;
+    $("repOut").innerHTML=`<p class="lede">${why?"자동 전송이 안 됐어요. ":""}아래 버튼으로 메일을 보내거나 내용을 복사해 주세요.</p>${why?`<p class="lede" style="font-size:12px">사유: ${esc(why)}</p>`:""}<div class="out">${esc(txt)}</div><a class="toggle" href="${esc(mail)}">메일 앱으로 보내기</a> <button class="toggle" id="repCopy" type="button">내용 복사</button>`;
+    const rc=$("repCopy");rc.onclick=async()=>{try{await navigator.clipboard.writeText(txt);rc.textContent="복사됨"}catch(e){rc.textContent="직접 선택해서 복사해 주세요"}}};
+  if(!W3F_KEY){out("");return}
+  const btn=$("repBtn");btn.disabled=true;btn.textContent="보내는 중…";
+  try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:W3F_KEY,subject:"[겜달력 제보] "+f["게임"]+" · "+f["종류"],from_name:"겜달력 제보",botcheck:"",...f})});
+    const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw new Error(j.message||("HTTP "+r.status));
+    ev.target.reset();go("/thanks/")}
+  catch(e){out(String(e&&e.message||"알 수 없는 오류"))}
+  finally{btn.disabled=false;btn.textContent="제보 보내기"}});
+$("q").addEventListener("input",ev=>{q=ev.target.value.trim();if(["steam","about","report","thanks","notfound"].includes(route().v))go("/");else render()});
+addEventListener("popstate",render);
+{const h=location.hash.slice(1);if(h){const m={home:"/",calendar:"/calendar/",games:"/games/",steam:"/steam/",about:"/about/",report:"/report/"};const u=h.startsWith("g-")?"/game/"+h.slice(2)+"/":m[h];if(u)history.replaceState(null,"",u)}}
+{const ml=$("mail");if(ml)ml.href="mailto:"+REPORT_TO+"?subject="+encodeURIComponent("[겜달력 문의]")}
+
+Promise.all([fetch("/data/games.json").then(r=>r.json()),fetch("/data/events.json").then(r=>r.json())]).then(([gs,es])=>{
+  gs.forEach(g=>G[g.id]=g);E=es.filter(x=>G[x.g]);$("upd").textContent=`마지막 확인 ${UPDATED} (KST) · 게임 ${gs.length-1}개 · 일정 ${E.length}개`;render()
+}).catch(()=>{$("app").innerHTML=`<p class="loading">일정 데이터를 불러오지 못했어요. 새로고침해 주세요.</p>`});
+}
+</script>
+</body>
+</html>

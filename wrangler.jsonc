@@ -1,6 +1,10 @@
 {
-  // Cloudflare에 정적 사이트로 배포하는 설정 (빌드 과정 없음)
+  // Cloudflare에 정적 사이트로 배포하는 설정 (빌드 과정 없음, build.py 결과를 그대로 올림)
   "name": "gamdalryeok",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./" }
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
 }

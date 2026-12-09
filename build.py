@@ -208,10 +208,12 @@ def main():
     written.append(page(tpl, "/about/", "정보 출처와 검증 방식 | 겜달력", "겜달력은 공식 공지를 먼저 확인하고, 모든 일정에 출처와 확인 단계(공식 확인·교차 확인·단일 출처)를 표시해요.",
                         "<h1>정보 출처와 검증 방식</h1>", updated))
     written.append(page(tpl, "/report/", "정보 제보 | 겜달력", "새 게임 쿠폰, 바뀐 마감일, 틀린 정보를 겜달력에 알려주세요.", "<h1>정보 제보</h1>", updated))
+    written.append(page(tpl, "/contact/", "문의 · 제휴 · 정정 요청 | 겜달력", "겜달력 정보 정정·삭제 요청, 게임사 공식 정보 제공, 제휴·광고·협업 문의는 rpaekffur1@gmail.com 으로 연락해 주세요.",
+                        "<h1>문의하기</h1><p>정보 정정·삭제 요청, 공식 일정·쿠폰 정보 제공, 제휴·광고·협업 문의: rpaekffur1 [at] gmail.com</p>", updated))
     written.append(page(tpl, "/thanks/", "제보 완료 | 겜달력", "제보가 전송됐어요.", "<h1>제보가 전송됐어요</h1>", updated, noindex=True))
     written.append(page(tpl, "/404", "페이지를 찾을 수 없어요 | 겜달력", "없는 페이지예요.", '<h1>페이지를 찾을 수 없어요</h1><p><a href="/">홈으로</a></p>', updated, noindex=True))
 
-    urls = ["/", "/calendar/", "/games/", "/steam/", "/about/", "/report/"] + [f'/game/{g["id"]}/' for g in games if g["id"] != "steam"]
+    urls = ["/", "/calendar/", "/games/", "/steam/", "/about/", "/report/", "/contact/"] + [f'/game/{g["id"]}/' for g in games if g["id"] != "steam"]
     today = NOW.strftime("%Y-%m-%d")
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')

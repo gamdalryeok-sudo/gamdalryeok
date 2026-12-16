@@ -161,7 +161,7 @@ def main():
     home_body = (f'<h1>게임 쿠폰 · 신작 출시 · 테스트 · 스팀 세일 일정</h1><p>마지막 확인 {e(updated)} (KST). 모든 일정에 출처를 붙여요.</p>'
                  f'<h2>쓸 수 있는 쿠폰 ({len(cp)}개)</h2>{ul(cp, G)}<h2>신작 출시</h2>{ul(rel, G)}<h2>테스트 (CBT · OBT)</h2>{ul(ts, G)}'
                  f'<p><a href="/steam/">스팀 세일 일정</a> · <a href="/games/">게임 목록</a> · <a href="/calendar/">달력</a></p>')
-    names = ", ".join(G[x["g"]]["name"] for x in cp[:6])
+    names = " · ".join(list(dict.fromkeys(G[x["g"]]["name"] for x in cp))[:6])  # 게임 이름은 한 번씩만
     written.append(page(tpl, "/", "겜달력 — 게임 쿠폰 · 신작 출시 · 테스트 · 스팀 세일 일정",
                         f"지금 쓸 수 있는 게임 쿠폰 {len(cp)}개와 신작 출시·CBT·스팀 세일 일정을 마감 순으로 정리했어요. {names} 쿠폰 코드와 출처까지 한눈에.",
                         home_body, updated))
